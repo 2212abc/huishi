@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="慧食·长辈膳食助手原型：健康档案、语音饮食记录、照片餐盘分析与家人守护。"
+    />
+    <title>慧食·长辈膳食助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M3 10.8 12 3l9 7.8v9.4a.8.8 0 0 1-.8.8h-5.1v-6.4H8.9V21H3.8a.8.8 0 0 1-.8-.8v-9.4Z" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M12 12.2a4.3 4.3 0 1 0 0-8.6 4.3 4.3 0 0 0 0 8.6Zm-7.4 8.3a7.4 7.4 0 0 1 14.8 0 .9.9 0 0 1-.9.9h-13a.9.9 0 0 1-.9-.9Z" />
+      </symbol>
+      <symbol id="icon-mic" viewBox="0 0 24 24">
+        <path d="M12 14.5a3.6 3.6 0 0 0 3.6-3.6V6.2a3.6 3.6 0 1 0-7.2 0v4.7a3.6 3.6 0 0 0 3.6 3.6Z" />
+        <path d="M5.1 10.9a1 1 0 0 1 2 0 4.9 4.9 0 0 0 9.8 0 1 1 0 0 1 2 0 6.9 6.9 0 0 1-5.9 6.8v2.1h2.5a1 1 0 1 1 0 2H8.5a1 1 0 1 1 0-2H11v-2.1a6.9 6.9 0 0 1-5.9-6.8Z" />
+      </symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24">
+        <path d="M8.5 4.2 7.1 6.4H4.8A2.8 2.8 0 0 0 2 9.2v8.4a2.8 2.8 0 0 0 2.8 2.8h14.4a2.8 2.8 0 0 0 2.8-2.8V9.2a2.8 2.8 0 0 0-2.8-2.8h-2.3l-1.4-2.2H8.5Zm3.5 13a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4Z" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 2.6 4.4 5.4v5.7c0 4.9 3.2 9.4 7.6 10.8 4.4-1.4 7.6-5.9 7.6-10.8V5.4L12 2.6Zm3.7 7.3-4.4 4.4-2.2-2.2a1 1 0 0 0-1.4 1.4l2.9 2.9a1 1 0 0 0 1.4 0l5.1-5.1a1 1 0 0 0-1.4-1.4Z" />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M10.7 3.4a1.5 1.5 0 0 1 2.6 0l9 15.5a1.5 1.5 0 0 1-1.3 2.2H3a1.5 1.5 0 0 1-1.3-2.2l9-15.5ZM12 8a1 1 0 0 0-1 1v4.3a1 1 0 1 0 2 0V9a1 1 0 0 0-1-1Zm0 9.8a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M9.4 16.9 4.9 12.4a1.2 1.2 0 0 1 1.7-1.7l2.8 2.8 7.9-7.9a1.2 1.2 0 1 1 1.7 1.7l-9.6 9.6Z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z" />
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M12 21.1 4.6 14C.5 10.1 2.9 3.6 8.1 3.6c1.6 0 3 .7 3.9 1.8.9-1.1 2.3-1.8 3.9-1.8 5.2 0 7.6 6.5 3.5 10.4L12 21.1Z" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 19.5a1 1 0 0 1-1-1v-13a1 1 0 1 1 2 0v12h15.5a1 1 0 1 1 0 2H4Zm4.7-4.1a1 1 0 0 1-1-1v-3.1a1 1 0 0 1 2 0v3.1a1 1 0 0 1-1 1Zm4.4 0a1 1 0 0 1-1-1V7.5a1 1 0 1 1 2 0v6.9a1 1 0 0 1-1 1Zm4.4 0a1 1 0 0 1-1-1V9.7a1 1 0 1 1 2 0v4.7a1 1 0 0 1-1 1Z" />
+      </symbol>
+      <symbol id="icon-volume" viewBox="0 0 24 24">
+        <path d="M4 9.2h3.5l4.3-3.8a1 1 0 0 1 1.7.8v11.6a1 1 0 0 1-1.7.8l-4.3-3.8H4a1 1 0 0 1-1-1V10.2a1 1 0 0 1 1-1Zm12.5-.8a1 1 0 0 1 1.4 0A5.1 5.1 0 0 1 19.4 12a5.1 5.1 0 0 1-1.5 3.6 1 1 0 1 1-1.4-1.4 3.1 3.1 0 0 0 .9-2.2 3.1 3.1 0 0 0-.9-2.2 1 1 0 0 1 0-1.4Z" />
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M9.2 11.2a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4Zm6.6.5a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2ZM2.6 19.5a6.6 6.6 0 0 1 13.2 0 .8.8 0 0 1-.8.8H3.4a.8.8 0 0 1-.8-.8Zm13.6-4.7c2.7.1 5 2.3 5.2 5a.6.6 0 0 1-.6.6h-3.4a8.5 8.5 0 0 0-1.2-5.6Z" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m12 10.6 4.3-4.3a1 1 0 0 1 1.4 1.4L13.4 12l4.3 4.3a1 1 0 0 1-1.4 1.4L12 13.4l-4.3 4.3a1 1 0 0 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 1.4-1.4l4.3 4.3Z" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">长辈膳食管家</p>
+            <h1>慧食</h1>
+          </div>
+          <button class="icon-button" id="voiceToggle" type="button" aria-label="切换语音朗读">
+            <svg aria-hidden="true"><use href="#icon-volume"></use></svg>
+          </button>
+        </div>
+        <div class="risk-banner" id="riskBanner" role="status" aria-live="polite"></div>
+      </header>
+
+      <main id="mainContent" tabindex="-1">
+        <section class="screen is-active" id="screen-home" aria-labelledby="homeTitle">
+          <div class="hero-block">
+            <p class="today" id="todayText"></p>
+            <h2 id="homeTitle">今天吃饭，先看红黄绿</h2>
+            <div class="traffic-summary" id="trafficSummary"></div>
+          </div>
+
+          <div class="quick-actions" aria-label="主要操作">
+            <button class="action-button action-voice" type="button" data-go="voice">
+              <svg aria-hidden="true"><use href="#icon-mic"></use></svg>
+              <span>说说我吃了啥</span>
+            </button>
+            <button class="action-button action-photo" type="button" data-go="photo">
+              <svg aria-hidden="true"><use href="#icon-camera"></use></svg>
+              <span>拍一拍餐盘</span>
+            </button>
+          </div>
+
+          <section class="panel market-panel" aria-labelledby="marketTitle">
+            <div class="section-title-row">
+              <h3 id="marketTitle">今日适合菜</h3>
+              <span class="small-pill">离线基础库</span>
+            </div>
+            <div class="market-list" id="marketList"></div>
+            <p class="panel-note">手机里预置常见食物营养和慢病红线，没网时也能做基础红黄绿判断。</p>
+          </section>
+
+          <section class="panel" aria-labelledby="guardTitle">
+            <div class="guard-line">
+              <span class="solid-icon">
+                <svg aria-hidden="true"><use href="#icon-users"></use></svg>
+              </span>
+              <div>
+                <h3 id="guardTitle">家人守护</h3>
+                <p id="guardStatus">已开启异常饮食提醒。</p>
+              </div>
+            </div>
+            <button class="secondary-button inline-panel-button" type="button" data-go="family">查看家人端</button>
+          </section>
+        </section>
+
+        <section class="screen" id="screen-profile" aria-labelledby="profileTitle">
+          <div class="screen-heading">
+            <p class="eyebrow">一次设置，长期使用</p>
+            <h2 id="profileTitle">我的健康档案</h2>
+          </div>
+
+          <form id="profileForm" class="profile-form">
+            <fieldset class="panel form-grid">
+              <legend>基础信息</legend>
+              <label>
+                年龄
+                <input id="ageInput" name="age" type="number" min="45" max="110" inputmode="numeric" />
+              </label>
+              <label>
+                性别
+                <select id="sexInput" name="sex">
+                  <option value="female">女</option>
+                  <option value="male">男</option>
+                </select>
+              </label>
+              <label>
+                身高 cm
+                <input id="heightInput" name="height" type="number" min="120" max="210" inputmode="decimal" />
+              </label>
+              <label>
+                体重 kg
+                <input id="weightInput" name="weight" type="number" min="35" max="130" inputmode="decimal" />
+              </label>
+            </fieldset>
+
+            <fieldset class="panel">
+              <legend>活动量</legend>
+              <div class="segmented" role="radiogroup" aria-label="活动量">
+                <label><input type="radio" name="activity" value="low" />很少走动</label>
+                <label><input type="radio" name="activity" value="medium" />日常散步</label>
+                <label><input type="radio" name="activity" value="high" />经常活动</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="panel">
+              <legend>慢病与饮食红线</legend>
+              <div class="condition-grid" id="conditionGrid"></div>
+            </fieldset>
+
+            <fieldset class="panel">
+              <legend>过敏或不耐受</legend>
+              <div class="add-row">
+                <label class="sr-only" for="allergyInput">新增过敏或不耐受</label>
+                <input id="allergyInput" type="text" placeholder="如：花生、乳糖、虾" />
+                <button class="square-button add-allergy-button" id="addAllergyButton" type="button" aria-label="添加过敏项">
+                  <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+                  <span>添加</span>
+                </button>
+              </div>
+              <div class="assistive-note" id="allergyStatus" role="status" aria-live="polite">
+                输入食物后点添加，会加入红色黑名单；任何推荐都会避开它。
+              </div>
+              <div class="quick-chip-row" aria-label="常见过敏或不耐受">
+                <button type="button" data-add-allergy="花生">花生</button>
+                <button type="button" data-add-allergy="乳糖">乳糖</button>
+                <button type="button" data-add-allergy="虾">虾</button>
+                <button type="button" data-add-allergy="海鲜">海鲜</button>
+              </div>
+              <div class="chip-list" id="allergyChips"></div>
+            </fieldset>
+
+            <fieldset class="panel">
+              <legend>目标设定</legend>
+              <div class="goal-grid" id="goalGrid"></div>
+            </fieldset>
+
+            <fieldset class="panel">
+              <legend>家人守护</legend>
+              <label class="goal-tile guard-toggle">
+                <input id="familyGuardInput" type="checkbox" />
+                <span>
+                  开启异常饮食提醒
+                  <small>连续漏记、红色警告、盐分过高时提醒家人。</small>
+                </span>
+              </label>
+              <div class="share-code" id="shareCode"></div>
+              <button class="secondary-button inline-panel-button" type="button" data-go="family">预览家人守护页</button>
+            </fieldset>
+
+            <section class="panel profile-result" aria-labelledby="bmiTitle">
+              <h3 id="bmiTitle">身体指标</h3>
+              <div id="bmiCard"></div>
+            </section>
+          </form>
+        </section>
+
+        <section class="screen" id="screen-voice" aria-labelledby="voiceTitle">
+          <div class="screen-heading">
+            <p class="eyebrow">语音记录</p>
+            <h2 id="voiceTitle">说说我吃了啥</h2>
+          </div>
+
+          <section class="panel voice-panel">
+            <label for="dialectSelect">识别口音</label>
+            <select id="dialectSelect">
+              <option value="zh-CN">普通话</option>
+              <option value="yue-Hant-HK">粤语</option>
+              <option value="zh-CN-sichuan">四川话</option>
+              <option value="wuu-CN">上海话</option>
+              <option value="nan-min">闽南语</option>
+              <option value="hak-CN">客家话</option>
+              <option value="xiang-CN">湖南话</option>
+              <option value="hubei-CN">湖北话</option>
+              <option value="henan-CN">河南话</option>
+              <option value="shandong-CN">山东话</option>
+              <option value="dongbei-CN">东北话</option>
+              <option value="shanxi-CN">陕西话</option>
+              <option value="tianjin-CN">天津话</option>
+              <option value="nanjing-CN">南京话</option>
+              <option value="suzhou-CN">苏州话</option>
+              <option value="wenzhou-CN">温州话</option>
+            </select>
+            <div class="assistive-note" id="voiceCapabilityStatus" role="status" aria-live="polite"></div>
+
+            <button class="mic-button" id="micButton" type="button">
+              <svg aria-hidden="true"><use href="#icon-mic"></use></svg>
+              <span id="micButtonText">按住说话</span>
+            </button>
+
+            <label for="voiceText">我吃了</label>
+            <textarea id="voiceText" rows="4">我吃了一碗热干面，还喝了一杯豆浆</textarea>
+
+            <div class="sample-row" aria-label="快速样例">
+              <button type="button" data-sample="我吃了一碗热干面，还喝了一杯豆浆">热干面</button>
+              <button type="button" data-sample="中午吃了半碗米饭、红烧肉和青菜">家常午餐</button>
+              <button type="button" data-sample="晚上吃了火锅、虾、花生和动物内脏">高风险餐</button>
+            </div>
+
+            <button class="primary-button" id="analyzeVoiceButton" type="button">马上判断</button>
+          </section>
+
+          <section class="result-stack" id="voiceResult" aria-live="polite"></section>
+        </section>
+
+        <section class="screen" id="screen-photo" aria-labelledby="photoTitle">
+          <div class="screen-heading">
+            <p class="eyebrow">餐盘分析</p>
+            <h2 id="photoTitle">拍一拍，告诉我怎么吃</h2>
+          </div>
+
+          <section class="panel photo-controls">
+            <label class="file-button" for="photoInput">
+              <svg aria-hidden="true"><use href="#icon-camera"></use></svg>
+              <span>选择餐盘照片</span>
+            </label>
+            <input id="photoInput" type="file" accept="image/*" />
+            <div class="assistive-note" id="photoConfidenceStatus" role="status" aria-live="polite">
+              上传照片后会先做餐盘置信度检查，低置信度不输出饮食建议。
+            </div>
+            <div class="sample-row" aria-label="餐盘样例">
+              <button type="button" data-meal="family">家常午餐</button>
+              <button type="button" data-meal="breakfast">早餐面点</button>
+              <button type="button" data-meal="risk">聚餐火锅</button>
+            </div>
+          </section>
+
+          <section class="photo-stage" aria-labelledby="detectedTitle">
+            <div class="canvas-wrap">
+              <canvas id="mealCanvas" width="720" height="480" aria-label="餐盘识别示意图"></canvas>
+              <img id="photoPreview" alt="已选择的餐盘照片" hidden />
+            </div>
+            <div class="detected-list">
+              <h3 id="detectedTitle">已识别食物</h3>
+              <div id="detectedFoods"></div>
+            </div>
+          </section>
+
+          <section class="nutrition-panel" aria-labelledby="nutritionTitle">
+            <h3 id="nutritionTitle">营养拆解</h3>
+            <div class="ring-grid" id="nutritionRings"></div>
+          </section>
+
+          <section class="result-stack" id="photoResult" aria-live="polite"></section>
+        </section>
+
+        <section class="screen" id="screen-week" aria-labelledby="weekTitle">
+          <div class="screen-heading">
+            <p class="eyebrow">饮食周报</p>
+            <h2 id="weekTitle">给家人看的安心报告</h2>
+          </div>
+
+          <section class="panel">
+            <div class="week-score">
+              <div>
+                <span class="score-number" id="weekScore">82</span>
+                <span class="score-label">本周安全分</span>
+              </div>
+              <p id="weekSummary">本周记录 9 餐，1 次红色警告，3 次盐分偏高。</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3>七天概览</h3>
+            <div class="week-bars" id="weekBars" aria-label="七天风险概览"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-title-row">
+              <h3>日历回看</h3>
+              <span class="small-pill" id="calendarMonthLabel"></span>
+            </div>
+            <div class="report-calendar" id="reportCalendar" role="grid" aria-label="饮食记录日历"></div>
+            <div class="day-detail" id="dayDetail" aria-live="polite"></div>
+          </section>
+
+          <section class="panel">
+            <h3>安全分规则</h3>
+            <div class="score-rules" id="scoreRules"></div>
+          </section>
+
+          <section class="panel">
+            <h3>家人提醒</h3>
+            <div class="family-alerts" id="familyAlerts"></div>
+          </section>
+        </section>
+
+        <section class="screen family-screen" id="screen-family" aria-labelledby="familyTitle">
+          <div class="screen-heading family-heading">
+            <p class="eyebrow">家人守护端</p>
+            <h2 id="familyTitle">给子女看的安心面板</h2>
+            <p>只突出异常、趋势和远程协助；不打扰长辈日常使用。</p>
+          </div>
+
+          <section class="family-hero" aria-labelledby="familyStatusTitle">
+            <div>
+              <p class="eyebrow">被守护人</p>
+              <h3 id="familyStatusTitle">妈妈 · 68 岁</h3>
+              <p id="familySyncStatus">最近同步：刚刚</p>
+            </div>
+            <div class="family-score-block">
+              <span id="familyScore">--</span>
+              <small>近 7 天安全分</small>
+            </div>
+          </section>
+
+          <section class="family-metrics" id="familyMetrics" aria-label="家人端关键指标"></section>
+
+          <section class="panel family-panel">
+            <div class="section-title-row">
+              <h3>异常优先</h3>
+              <span class="small-pill" id="familyAlertCount">0 条</span>
+            </div>
+            <div class="guardian-alerts" id="guardianAlerts"></div>
+          </section>
+
+          <section class="panel family-panel">
+            <div class="section-title-row">
+              <h3>最近记录</h3>
+              <button class="text-action" type="button" data-go="week">看完整周报</button>
+            </div>
+            <div class="guardian-timeline" id="guardianTimeline"></div>
+          </section>
+
+          <section class="panel family-panel">
+            <h3>远程协助</h3>
+            <div class="guardian-actions">
+              <button type="button" data-go="profile">
+                <strong>协助修改档案</strong>
+                <span>慢病、过敏黑名单、目标设定</span>
+              </button>
+              <button type="button" id="sendReminderButton">
+                <strong>发送温和提醒</strong>
+                <span>提醒长辈补记今天吃了什么</span>
+              </button>
+              <button type="button" data-go="week">
+                <strong>查看日历记录</strong>
+                <span>按日期回看每餐风险原因</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel family-panel">
+            <h3>权限边界</h3>
+            <div class="guardian-scope">
+              <p>家人端只接收异常预警、趋势周报和档案协助入口，不展示无关隐私。</p>
+              <p>红色警告用于提醒沟通，不替代医生诊断或处方调整。</p>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="is-active" type="button" data-screen="home">
+          <svg aria-hidden="true"><use href="#icon-home"></use></svg>
+          <span>首页</span>
+        </button>
+        <button type="button" data-screen="profile">
+          <svg aria-hidden="true"><use href="#icon-user"></use></svg>
+          <span>档案</span>
+        </button>
+        <button type="button" data-screen="voice">
+          <svg aria-hidden="true"><use href="#icon-mic"></use></svg>
+          <span>语音</span>
+        </button>
+        <button type="button" data-screen="photo">
+          <svg aria-hidden="true"><use href="#icon-camera"></use></svg>
+          <span>拍照</span>
+        </button>
+        <button type="button" data-screen="week">
+          <svg aria-hidden="true"><use href="#icon-chart"></use></svg>
+          <span>周报</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sheet" id="confirmSheet" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="sheet-card">
+        <button class="icon-button close-sheet" id="closeConfirm" type="button" aria-label="关闭确认">
+          <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+        <h2 id="confirmTitle">您是不是想说</h2>
+        <p id="confirmText"></p>
+        <div class="sheet-actions">
+          <button class="primary-button" id="confirmYes" type="button">对，就这样</button>
+          <button class="secondary-button" id="confirmEdit" type="button">我改一下</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="riskModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="riskModalTitle">
+      <div class="modal-card">
+        <span class="danger-icon">
+          <svg aria-hidden="true"><use href="#icon-alert"></use></svg>
+        </span>
+        <h2 id="riskModalTitle">红色警告</h2>
+        <p id="riskModalText"></p>
+        <button class="primary-danger-button" id="closeRiskModal" type="button">我知道了</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

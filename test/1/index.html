@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>慧食 AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">AI 慢病膳食守护</p>
+          <h1>慧食 AI</h1>
+        </div>
+        <button class="family-chip" id="familyModeBtn" type="button">
+          <span class="dot"></span>
+          家人在线
+        </button>
+      </header>
+
+      <section class="guard-card" aria-live="polite">
+        <span class="guard-label">今日红线</span>
+        <strong id="guardSummary">正在读取健康档案...</strong>
+      </section>
+
+      <main class="screen-stack">
+        <section class="view is-active" id="profile" aria-labelledby="profileTitle">
+          <div class="hero-panel">
+            <div>
+              <p class="eyebrow">我的</p>
+              <h2 id="profileTitle">健康档案</h2>
+            </div>
+            <div class="score-ring">
+              <span id="healthScore">82</span>
+              <small>守护分</small>
+            </div>
+          </div>
+
+          <form class="profile-grid" id="profileForm">
+            <label>
+              年龄
+              <input id="age" min="55" max="110" type="number" value="68" required />
+            </label>
+            <label>
+              性别
+              <select id="gender">
+                <option>女</option>
+                <option>男</option>
+              </select>
+            </label>
+            <label>
+              身高 cm
+              <input id="height" min="120" max="210" type="number" value="162" required />
+            </label>
+            <label>
+              体重 kg
+              <input id="weight" min="35" max="150" type="number" value="64" required />
+            </label>
+
+            <fieldset class="wide">
+              <legend>活动量</legend>
+              <div class="segmented" id="activityChoices">
+                <button class="choice is-selected" data-value="很少走动" type="button">少动</button>
+                <button class="choice" data-value="日常散步" type="button">散步</button>
+                <button class="choice" data-value="经常活动" type="button">活跃</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="wide">
+              <legend>慢病清单</legend>
+              <div class="disease-grid" id="diseaseList"></div>
+            </fieldset>
+
+            <label class="wide">
+              过敏/不耐受
+              <input id="allergies" type="text" value="花生, 虾" placeholder="如：花生、乳糖、虾" />
+            </label>
+
+            <div class="action-row wide">
+              <button class="primary" type="submit">保存档案</button>
+              <button class="secondary" id="assistBtn" type="button">协助码</button>
+            </div>
+          </form>
+
+          <section class="insight-card" id="profileResult">
+            <span>基础建议</span>
+            <strong>保存档案后生成 BMI、热量和慢病建议。</strong>
+          </section>
+
+          <section class="family-monitor" id="familyPanel">
+            <div>
+              <span>家人监测</span>
+              <strong id="familyStatus">未绑定家人端</strong>
+            </div>
+            <button class="secondary" id="bindFamilyBtn" type="button">生成绑定码</button>
+            <div class="bind-code hidden" id="bindCode">HS-2688</div>
+            <div class="monitor-grid">
+              <article><strong id="riskCount">0</strong><span>高风险</span></article>
+              <article><strong id="saltCount">0</strong><span>偏盐油</span></article>
+              <article><strong id="safeCount">0</strong><span>安全餐</span></article>
+            </div>
+          </section>
+
+          <section class="model-card">
+            <div>
+              <span>模型接入</span>
+              <strong id="modelStatus">本地兜底模式</strong>
+            </div>
+            <label>
+              Food Analyzer 接口
+              <input id="visionEndpoint" type="url" placeholder="http://127.0.0.1:9000/food-analyzer" />
+            </label>
+            <label>
+              Qwen3-ASR 接口
+              <input id="voiceEndpoint" type="url" placeholder="http://127.0.0.1:9000/qwen3-asr" />
+            </label>
+            <button class="secondary" id="saveModelBtn" type="button">保存接口</button>
+          </section>
+
+          <section class="diary-list" id="diaryList"></section>
+        </section>
+
+        <section class="view" id="photo" aria-labelledby="photoTitle">
+          <div class="section-head">
+            <p class="eyebrow">拍照</p>
+            <h2 id="photoTitle">Food Analyzer</h2>
+          </div>
+
+          <div class="camera-panel">
+            <div class="plate-stage">
+              <img id="mealPreview" alt="餐食照片预览" />
+              <div class="demo-plate" id="demoPlate" aria-label="演示餐盘">
+                <span class="food rice">米饭</span>
+                <span class="food pork">红烧肉</span>
+                <span class="food greens">青菜</span>
+                <span class="food tofu">豆腐</span>
+                <span class="food peanut">花生</span>
+              </div>
+              <div class="scan-line"></div>
+              <div class="ai-badge" id="visionBadge">Food Analyzer 待接入</div>
+            </div>
+
+            <div class="photo-actions">
+              <label class="upload-button">
+                选择照片
+                <input id="photoInput" accept="image/*" type="file" />
+              </label>
+              <button class="secondary" id="demoPhotoBtn" type="button">演示餐盘</button>
+              <button class="primary" id="analyzePhotoBtn" type="button">Food Analyzer 识别</button>
+            </div>
+          </div>
+
+          <section class="recognition-card">
+            <span>识别结果</span>
+            <div class="food-tags" id="detectedFoods"></div>
+            <label>
+              手动校正
+              <input id="foodCorrection" type="text" placeholder="如：米饭、青菜、红烧肉" />
+            </label>
+            <button class="secondary" id="applyCorrectionBtn" type="button">按校正结果分析</button>
+          </section>
+
+          <div class="nutrition-grid" id="nutritionList"></div>
+          <div class="analysis-columns" id="photoResult"></div>
+        </section>
+
+        <section class="view" id="voice" aria-labelledby="voiceTitle">
+          <div class="section-head">
+            <p class="eyebrow">语音</p>
+            <h2 id="voiceTitle">Qwen3-ASR</h2>
+          </div>
+
+          <div class="voice-panel">
+            <button class="mic-button" id="micBtn" type="button" aria-label="开始语音输入">
+              <span class="mic-core"></span>
+              <strong id="micLabel">Qwen3-ASR 录音</strong>
+            </button>
+            <div class="segmented dialect-row" aria-label="语言识别">
+              <button class="pill is-selected" data-lang="zh-CN" type="button">普通话</button>
+              <button class="pill" data-lang="yue-Hant-HK" type="button">粤语</button>
+              <button class="pill" data-lang="zh-CN-sichuan" type="button">四川话</button>
+            </div>
+            <label>
+              转写文本
+              <textarea id="mealText" rows="4">我吃了一碗热干面，还喝了一杯豆浆</textarea>
+            </label>
+            <button class="primary" id="analyzeVoiceBtn" type="button">分析这顿饭</button>
+          </div>
+
+          <div class="confirm-box hidden" id="confirmBox">
+            <span>识别为</span>
+            <strong id="confirmText"></strong>
+            <div class="action-row">
+              <button class="primary" id="confirmYes" type="button">继续分析</button>
+              <button class="secondary" id="confirmNo" type="button">重新编辑</button>
+            </div>
+          </div>
+
+          <div class="traffic-result" id="voiceResult" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="底部模块">
+        <button class="tab is-active" data-view="profile" type="button">
+          <span>⌂</span>
+          我的
+        </button>
+        <button class="tab" data-view="photo" type="button">
+          <span>◎</span>
+          拍照
+        </button>
+        <button class="tab" data-view="voice" type="button">
+          <span>◉</span>
+          语音
+        </button>
+      </nav>
+    </div>
+
+    <div class="modal hidden" id="riskModal" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
+      <div class="modal-body">
+        <h2 id="riskTitle">高风险提醒</h2>
+        <p id="riskMessage">此食物不建议您食用。</p>
+        <button class="primary" id="closeRiskModal" type="button">我知道了</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
